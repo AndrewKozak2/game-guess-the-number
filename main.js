@@ -1,9 +1,11 @@
 let secretNumber = Math.floor(Math.random() * 100) + 1;
 let attempts = 0;
+let wrongNumbers = [];
 
 const userInput = document.getElementById("userInput");
 const message = document.getElementById("message");
 const attemptsDisplay = document.getElementById("attempts");
+const wrongGuessesDisplay = document.getElementById("wrongGuesses");
 
 document.getElementById("sendNumber").addEventListener("click", function () {
   const userGuess = Number(userInput.value);
@@ -13,12 +15,17 @@ document.getElementById("sendNumber").addEventListener("click", function () {
   if (userGuess === secretNumber) {
     message.textContent = "Вітаю! Ви вгадали число!";
     message.style.color = "green";
-  } else if (userGuess < secretNumber) {
-    message.textContent = "Загадане число більше!";
-    message.style.color = "blue";
   } else {
-    message.textContent = "Загадане число менше!";
-    message.style.color = "red";
+    wrongNumbers.push(userGuess);
+    wrongGuessesDisplay.textContent = wrongNumbers.join(", ");
+
+    if (userGuess < secretNumber) {
+      message.textContent = "Загадане число більше!";
+      message.style.color = "blue";
+    } else {
+      message.textContent = "Загадане число менше!";
+      message.style.color = "red";
+    }
   }
 
   userInput.value = "";
@@ -31,6 +38,8 @@ document.getElementById("newGame").addEventListener("click", function () {
   attemptsDisplay.textContent = attempts;
   message.textContent = "";
   userInput.value = "";
+  wrongNumbers = [];
+  wrongGuessesDisplay.textContent = "";
   userInput.focus();
 });
 
