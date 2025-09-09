@@ -1,0 +1,155 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+  background-size: 800% 800%;
+  animation: GradientAnimation 15s ease infinite;
+}
+
+@keyframes GradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  border: 2px solid #fff;
+  transition: transform 0.3s ease;
+}
+
+.container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #ff6f61, #ffb347);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #ffb347, #ff6f61);
+  transform: scale(1.05);
+}
+
+input {
+  padding: 12px 15px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  outline: none;
+  width: 150px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #4facfe;
+  box-shadow: 0 0 10px #4facfe;
+}
+
+#message {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 15px 0;
+  color: #ff6f61;
+  transition: color 0.3s ease;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #592164ff;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+p {
+  font-size: 18px;
+  font-weight: 500;
+  color: #451f1bff;
+  margin: 10px 0;
+}
+
+#attempts {
+  font-weight: bold;
+  color: #2e183aff;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  input {
+    width: 120px;
+    padding: 10px;
+  }
+
+  button {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+
+  #message {
+    font-size: 16px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px){
+    .container{
+        width:95%;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+    input{
+        width: 100px;
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    button{
+        padding: 6px 15px;
+        font-size: 14px;
+    }
+
+    #message{
+        font-size: 14px;
+    }
+
+    p{
+        font-size: 14px;
+    }
+}
